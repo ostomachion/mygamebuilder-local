@@ -5,6 +5,10 @@ the SWF through [Ruffle](https://ruffle.rs/) in your browser and emulates
 the original Rails + S3 endpoints on your machine, so the game runs
 fully offline.
 
+Compatible with the amazing work done by dotcomboom!
+
+https://github.com/dotcomboom/mgb
+
 ---
 
 ## Quick start
