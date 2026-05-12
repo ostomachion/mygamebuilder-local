@@ -1,8 +1,9 @@
 # MyGameBuilder archive download URL  (OPTIONAL)
 #
-# Paste a single URL to a .zip below. The zip must contain the archive
-# snapshot (everything that normally lives under archive/). This lets
-# you browse real users and games from the original site.
+# Paste a single URL to a .zip or .7z below. The archive must contain
+# the archive snapshot (everything that normally lives under archive/).
+# This lets you browse real users and games from the original site.
+# (7z support requires the optional `py7zr` package.)
 #
 # If you leave this empty, the server will still start; you just won't
 # see any pre-existing users or games.

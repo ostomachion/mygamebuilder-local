@@ -31,7 +31,8 @@ this:
 ```
 
 Add a new line at the bottom of the file containing **just the URL to
-the client zip** (no comment marker, no quotes). For example:
+the client bundle** (no comment marker, no quotes). The bundle can be
+a `.zip` or a `.7z`. For example:
 
 ```
 https://example.com/path/to/mygamebuilder-client.zip
@@ -46,7 +47,8 @@ site. You only need it if you want to browse or play those. The
 program will start fine without it.
 
 If you do want it, open **`archive-download.url`** the same way and
-paste your archive zip URL on its own line at the bottom of the file.
+paste your archive bundle URL (`.zip` or `.7z`) on its own line at the
+bottom of the file.
 
 You can do this later — just delete the `archive/` folder (if it
 exists) and restart the launcher to pick up the URL.
@@ -147,8 +149,8 @@ Everything the program writes is stored inside the project folder:
 ```
 mygamebuilder-local/
 ├── .venv/            ← private Python environment (safe to delete)
-├── client-download.url  ← URL of the client zip (you fill this in)
-├── archive-download.url ← URL of the archive zip (optional)
+├── client-download.url  ← URL of the client bundle (you fill this in)
+├── archive-download.url ← URL of the archive bundle (optional)
 ├── client/           ← downloaded Flash SWF and assets
 ├── archive/          ← downloaded read-only archive snapshot (if used)
 ├── server/
@@ -169,15 +171,25 @@ back up your account.
 — you skipped step 1 above. Open `client-download.url` and paste the
 URL on a non-comment line, then re-run the launcher.
 
-**"Failed to download client" / "is not a valid zip file"** — the URL
-in `client-download.url` is wrong, the server is offline, or the file
-it points to isn't a zip. Double-check the URL by pasting it into a
-browser; it should start a download of a `.zip` file.
+**"Failed to download client" / "is not a recognized archive"** — the
+URL in `client-download.url` is wrong, the server is offline, or the
+file it points to isn't a `.zip` or `.7z`. Double-check the URL by
+pasting it into a browser; it should start a download of a `.zip` or
+`.7z` file.
 
-**"A newer client/archive bundle is available"** — the remote zip has
+**"A newer client/archive bundle is available"** — the remote bundle has
 changed since you downloaded it. The launcher will automatically
 re-download and re-extract it on startup. If you want to force this,
 delete the matching `client/` or `archive/` folder and restart.
+
+**"A newer version of mygamebuilder-local is available"** — the
+launcher detected a newer commit on GitHub and is asking whether to
+update. Answer `y` to download and apply it (the launcher will
+restart automatically), or `N` to keep running the current version.
+Replaced files are copied to `.backup/` so you can roll back by hand
+if needed. Your `client/`, `archive/`, `data/`, `*-download.url`
+files, database, and virtual environment are never touched by the
+updater.
 
 **"Python was not found"** — install Python 3.10 or newer:
 

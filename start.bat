@@ -90,7 +90,18 @@ if errorlevel 1 (
 	goto :fail
 )
 
-rem ---- 4. Launch backend + open browser --------------------------------
+rem ---- 4. Check for self-update ----------------------------------------
+"%VENV_PY%" "%~dp0server\updater.py"
+set "UPDATER_RC=%ERRORLEVEL%"
+if "%UPDATER_RC%"=="75" (
+	echo.
+	echo Restarting launcher to pick up the update ...
+	timeout /t 1 /nobreak >nul
+	endlocal & call "%~f0"
+	exit /b %ERRORLEVEL%
+)
+
+rem ---- 5. Launch backend + open browser --------------------------------
 if not exist "%SERVER_SCRIPT%" (
 	echo ERROR: Missing %SERVER_SCRIPT%
 	goto :fail

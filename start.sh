@@ -104,7 +104,17 @@ echo "Installing backend requirements ..."
 "$VENV_PY" -m pip install --disable-pip-version-check -r "$REQ_FILE" \
 	|| fail "Failed to install dependencies from $REQ_FILE."
 
-# ---- 4. Launch backend + open browser ------------------------------
+# ---- 4. Check for self-update --------------------------------------
+"$VENV_PY" "$SCRIPT_DIR/server/updater.py"
+UPDATER_RC=$?
+if [ "$UPDATER_RC" -eq 75 ]; then
+	echo
+	echo "Restarting launcher to pick up the update ..."
+	sleep 1
+	exec "$SCRIPT_DIR/start.sh" "$@"
+fi
+
+# ---- 5. Launch backend + open browser ------------------------------
 [ -f "$SERVER_SCRIPT" ] || fail "Missing $SERVER_SCRIPT"
 
 open_browser() {
