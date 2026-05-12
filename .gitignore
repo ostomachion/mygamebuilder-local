@@ -1,0 +1,8 @@
+.vs/
+client/
+archive/
+*.download-meta.json
+.venv/
+__pycache__/
+server/mgb_local.db
+data/

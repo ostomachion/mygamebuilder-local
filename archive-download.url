@@ -1,0 +1,14 @@
+# MyGameBuilder archive download URL  (OPTIONAL)
+#
+# Paste a single URL to a .zip below. The zip must contain the archive
+# snapshot (everything that normally lives under archive/). This lets
+# you browse real users and games from the original site.
+#
+# If you leave this empty, the server will still start; you just won't
+# see any pre-existing users or games.
+#
+# Lines that start with "#" are comments and are ignored. Remove the
+# leading "#" on the example line, or add your own URL on a new line.
+#
+# Example:
+# https://example.com/path/to/mygamebuilder-archive.zip

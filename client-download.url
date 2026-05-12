@@ -1,0 +1,12 @@
+# MyGameBuilder client download URL  (REQUIRED)
+#
+# Paste a single URL to a .zip below. The zip must contain the Flash
+# client files (everything that normally lives under client/), including
+# MGB.swf. The launcher will download and extract it on first run.
+#
+# Lines that start with "#" are comments and are ignored. Remove the
+# leading "#" on the example line, or add your own URL on a new line.
+#
+# Example:
+# https://example.com/path/to/mygamebuilder-client.zip
+https://github.com/dotcomboom/mgb/archive/refs/heads/master.zip
